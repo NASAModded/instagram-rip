@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a feature or a change to an unlock
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+
+  - type: dropdown
+    id: toggle
+    attributes:
+      label: Should this be user-toggleable?
+      options:
+        - Yes, add a setting
+        - No, always on
+        - Unsure
+    validations:
+      required: true
+
+  - type: textarea
+    id: perf
+    attributes:
+      label: Performance impact
+      description: Does it touch the feed, media, or backdrop blur? See docs/PERFORMANCE.md.
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This does not require committing credentials or private API endpoints.
+          required: true

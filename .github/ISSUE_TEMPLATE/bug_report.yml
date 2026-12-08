@@ -1,0 +1,75 @@
+name: Bug report
+description: Something is broken or looks wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Remove usernames, message contents, cookies and
+        session data from screenshots and logs before submitting.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Messages tab
+        2. Turn off "Message preview"
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Feed
+        - Stories
+        - Messages
+        - Downloads
+        - Adblock
+        - Liquid glass / UI
+        - Settings
+        - Build / tooling
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Pixel 6a, Android 15
+    validations:
+      required: true
+
+  - type: input
+    id: build
+    attributes:
+      label: App version / commit
+      placeholder: 0.1.0 (abcdef1)
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Android APK
+        - Native desktop preview
+        - Browser preview
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Logs or screenshots
+      description: Redact usernames, tokens, cookies and personal content.

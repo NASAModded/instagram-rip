@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup and build questions
+    url: https://github.com/NASAModded/instagram-rip/blob/main/docs/SETUP.md
+    about: Read the setup guide before opening an issue.
+  - name: Architecture and performance
+    url: https://github.com/NASAModded/instagram-rip/tree/main/docs
+    about: How the app is structured and the budgets it must hit.
