@@ -1,27 +1,44 @@
 version: 2
 
+# Majors are ignored on purpose: this project pins the Tauri CLI/crate pair and
+# a Rust MSRV, and action majors need a human review. Minor/patch bumps are
+# grouped into one PR per ecosystem.
 updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
     groups:
       frontend:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
-      # Tauri CLI must match the Rust crate's major/minor line.
-      - dependency-name: "@tauri-apps/cli"
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: "/"
     schedule:
       interval: weekly
+    open-pull-requests-limit: 3
     groups:
       rust:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
