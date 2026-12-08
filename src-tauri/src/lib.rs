@@ -5,10 +5,10 @@
 
 use std::sync::OnceLock;
 
+use ig_core::APP_NAME;
 use ig_core::adblock::AdblockEngine;
 use ig_core::download;
 use ig_core::models::Media;
-use ig_core::{APP_NAME, error::Result};
 use serde::Serialize;
 
 static ADBLOCK: OnceLock<AdblockEngine> = OnceLock::new();
@@ -42,8 +42,10 @@ fn adblock_reason(url: String) -> Option<String> {
 
 /// Resolves the best watermark-free source for a media item.
 #[tauri::command]
-fn download_source(media: Media) -> Result<String> {
-    download::best_download(&media).map(|source| source.url.clone())
+fn download_source(media: Media) -> Result<String, String> {
+    download::best_download(&media)
+        .map(|source| source.url.clone())
+        .map_err(|error| error.to_string())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]

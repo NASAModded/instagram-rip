@@ -29,6 +29,16 @@ jobs:
         with:
           components: rustfmt, clippy
 
+      # `tauri::generate_context!` embeds the frontend at compile time, so
+      # clippy/test need a real dist/ before they run.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: ". -> target"

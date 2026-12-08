@@ -84,11 +84,12 @@ if (-not (Test-Path $sdk)) {
     Fail 'ANDROID_HOME' 'Run: powershell -ExecutionPolicy Bypass -File scripts/install-android-sdk.ps1 -SetUserEnvironment'
 } else {
     Pass 'SDK root' $sdk
-    if (Test-Path (Join-Path $sdk 'platforms\android-35')) { Pass 'platform' 'android-35' }
-    else { Fail 'platform android-35' "sdkmanager --install 'platforms;android-35'" }
+    if (Test-Path (Join-Path $sdk 'platforms\android-37.0')) { Pass 'platform' 'android-37.0' }
+    elseif (Test-Path (Join-Path $sdk 'platforms\android-37')) { Pass 'platform' 'android-37' }
+    else { Fail 'platform android-37.0' "sdkmanager --install 'platforms;android-37.0'" }
 
-    if (Test-Path (Join-Path $sdk 'build-tools\35.0.0')) { Pass 'build-tools' '35.0.0' }
-    else { Fail 'build-tools 35.0.0' "sdkmanager --install 'build-tools;35.0.0'" }
+    if (Test-Path (Join-Path $sdk 'build-tools\37.0.0')) { Pass 'build-tools' '37.0.0' }
+    else { Fail 'build-tools 37.0.0' "sdkmanager --install 'build-tools;37.0.0'" }
 
     $ndk = Join-Path $sdk 'ndk\27.2.12479018'
     if (Test-Path $ndk) { Pass 'NDK' $ndk }

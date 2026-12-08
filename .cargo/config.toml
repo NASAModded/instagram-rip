@@ -1,0 +1,11 @@
+# Windows GNU host workaround.
+#
+# With the mingw-w64 toolchain, Rust's self-contained `rust-lld` link can emit
+# build-script binaries that die at startup with STATUS_ACCESS_VIOLATION
+# (0xc0000005). Driving the mingw `gcc` driver instead is stable and is the
+# configuration Rust's `*-pc-windows-gnu` targets are tested against.
+#
+# Requires `gcc` (and `dlltool`) on PATH, e.g. WinLibs or LLVM-MinGW.
+# This table is ignored on Linux, macOS, and MSVC hosts.
+[target.x86_64-pc-windows-gnu]
+linker = "gcc"

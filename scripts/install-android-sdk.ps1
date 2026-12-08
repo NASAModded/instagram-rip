@@ -18,10 +18,10 @@
     Where to install the SDK. Defaults to %LOCALAPPDATA%\Android\Sdk.
 
 .PARAMETER Platform
-    Android platform to install. Defaults to android-35.
+    Android platform to install. Defaults to android-37.0 (what Tauri 2.13 targets).
 
 .PARAMETER BuildTools
-    Build-tools version. Defaults to 35.0.0.
+    Build-tools version. Defaults to 37.0.0.
 
 .PARAMETER Ndk
     NDK version. Defaults to 27.2.12479018 (minimum supported by current Rust).
@@ -35,8 +35,8 @@
 [CmdletBinding()]
 param(
     [string]$SdkRoot = (Join-Path $env:LOCALAPPDATA 'Android\Sdk'),
-    [string]$Platform = 'android-35',
-    [string]$BuildTools = '35.0.0',
+    [string]$Platform = 'android-37.0',
+    [string]$BuildTools = '37.0.0',
     [string]$Ndk = '27.2.12479018',
     [switch]$SetUserEnvironment
 )
